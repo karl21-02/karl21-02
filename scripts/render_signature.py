@@ -118,6 +118,6 @@ if __name__ == "__main__":
     for small in (True, False):
         for animated in (True, False):
             suffix = ("-mobile" if small else "") + ("" if animated else "-still")
-            (ROOT / "assets" / f"signature{suffix}.svg").write_text(
+            (ROOT / "assets" / f"monochrome{suffix}.svg").write_text(
                 render(calendar, small=small, animated=animated), encoding="utf-8"
             )

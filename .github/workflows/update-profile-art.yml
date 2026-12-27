@@ -44,7 +44,7 @@ jobs:
         run: python scripts/render_signature.py
       - name: Commit generated data and art
         run: |
-          git add data/contributions.json assets/signature.svg assets/signature-still.svg assets/signature-mobile.svg assets/signature-mobile-still.svg
+          git add data/contributions.json assets/monochrome.svg assets/monochrome-still.svg assets/monochrome-mobile.svg assets/monochrome-mobile-still.svg
           if git diff --cached --quiet; then
             echo 'Profile art is already current.'
             exit 0

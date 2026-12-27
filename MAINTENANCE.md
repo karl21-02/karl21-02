@@ -16,7 +16,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/render_signature.py
 ```
 
-저장된 기록으로 다시 그리려면 `fetch_contributions.py` 단계를 건너뜁니다. 새 파형을 확인한 뒤 `assets/signature*.svg` 네 파일과 `data/contributions.json`을 함께 커밋합니다.
+저장된 기록으로 다시 그리려면 `fetch_contributions.py` 단계를 건너뜁니다. 새 파형을 확인한 뒤 `assets/monochrome*.svg` 네 파일과 `data/contributions.json`을 함께 커밋합니다.
 
 이전 한강, 하늘 숲, 블랙홀 그림과 생성 코드는 보관용입니다. 자동 갱신은 파형과 공개 기여 데이터에만 적용됩니다.
 

@@ -84,7 +84,7 @@ class SignatureTests(unittest.TestCase):
         self.assertIn("Junhee Kim", pic[-1].get("alt", ""))
         for node, suffix in zip(pic, ["-mobile-still", "-mobile", "-still", ""]):
             path = urlsplit(node.get("srcset") or node.get("src")).path
-            self.assertEqual(path, f"./assets/signature{suffix}.svg")
+            self.assertEqual(path, f"./assets/monochrome{suffix}.svg")
             self.assertEqual("reduce" in node.get("media", ""), "still" in suffix)
             self.assertEqual("max-width" in node.get("media", ""), "mobile" in suffix)
             self.assertTrue((ROOT / path).is_file())
