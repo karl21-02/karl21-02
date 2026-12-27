@@ -1,0 +1,3 @@
+# Keep profile artwork tooling out of the repository's language statistics.
+scripts/*.py -linguist-detectable
+tests/*.py -linguist-detectable
