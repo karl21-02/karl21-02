@@ -33,6 +33,8 @@ class SignatureTests(unittest.TestCase):
             for motion in (True, False):
                 svg = render(DATA, small=small, animated=motion)
                 pic = ET.fromstring(svg)
+                self.assertEqual(pic.find(".//{*}text").text, "Mike Kim")
+                self.assertTrue(pic.get("aria-label", "").startswith("Mike Kim · "))
                 self.assertEqual(
                     pic.get("viewBox"), "0 0 400 224" if small else "0 0 800 204"
                 )
@@ -81,7 +83,7 @@ class SignatureTests(unittest.TestCase):
         )
         self.assertEqual(root[0].get("href"), "https://www.pascal.ai.kr/")
         pic = root[0][0]
-        self.assertIn("Junhee Kim", pic[-1].get("alt", ""))
+        self.assertIn("Mike Kim", pic[-1].get("alt", ""))
         for node, suffix in zip(pic, ["-mobile-still", "-mobile", "-still", ""]):
             path = urlsplit(node.get("srcset") or node.get("src")).path
             self.assertEqual(path, f"./assets/monochrome{suffix}.svg")

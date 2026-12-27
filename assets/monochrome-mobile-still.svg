@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="224" viewBox="0 0 400 224" role="img" aria-label="Junhee Kim · Co-founder at PASCAL. 김준희의 지난 1년 GitHub 기여 파형">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="224" viewBox="0 0 400 224" role="img" aria-label="Mike Kim · Co-founder at PASCAL. 김준희의 지난 1년 GitHub 기여 파형">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#101010">
-    <text x="200" y="57" text-anchor="middle" font-size="38" font-weight="500" letter-spacing="-1.63">Junhee Kim</text>
+    <text x="200" y="57" text-anchor="middle" font-size="38" font-weight="500" letter-spacing="-1.63">Mike Kim</text>
     <text x="102" y="86" fill="#626262" font-size="17" textLength="177" lengthAdjust="spacingAndGlyphs">Co-founder at <tspan font-weight="500" fill="#161616">PASCAL</tspan></text>
     <path transform="translate(288 76)" d="M0 10L10 0M1 0H10V9" stroke="#161616" fill="none" stroke-width="1.45"/>
   </g>

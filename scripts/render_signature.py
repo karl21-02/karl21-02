@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "Junhee Kim"
+NAME = "Mike Kim"
 ROLE = "Co-founder at PASCAL"
 LABEL = f"{NAME} · {ROLE}. 김준희의 지난 1년 GitHub 기여 파형"
 
