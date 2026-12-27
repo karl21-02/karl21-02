@@ -36,15 +36,15 @@ jobs:
           cache-dependency-path: scripts/requirements.txt
       - name: Install calendar dependencies
         run: python -m pip install -r scripts/requirements.txt
-      - name: Test the contribution calendar and animated skyline
+      - name: Test the contribution calendar and profile signature
         run: python -m unittest discover -s tests -v
       - name: Read actual public contribution data
         run: python scripts/fetch_contributions.py
-      - name: Render the Han River skyline
-        run: python scripts/render_han.py
+      - name: Render the contribution waveform
+        run: python scripts/render_signature.py
       - name: Commit generated data and art
         run: |
-          git add data/contributions.json assets/han-river.svg assets/han-river-still.svg
+          git add data/contributions.json assets/signature.svg assets/signature-still.svg assets/signature-mobile.svg assets/signature-mobile-still.svg
           if git diff --cached --quiet; then
             echo 'Profile art is already current.'
             exit 0

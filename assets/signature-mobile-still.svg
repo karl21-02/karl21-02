@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="208" viewBox="0 0 400 208" role="img" aria-label="Junhee Kim · Co-founder at PASCAL. 김준희의 지난 1년 GitHub 기여 파형">
+  <style>
+    svg {color:#15191e}
+    .role {fill:#57616c}
+    .sweep {color:#059d74}
+    @media (prefers-color-scheme:dark) {
+      svg {color:#f0f3f6}
+      .role {fill:#a7b0ba}
+      .sweep {color:#4ee2ac}
+    }
+    </style>
+  <defs>
+    <g id="wave" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.65">
+      <path data-count="5" d="M0.0 -0.4V0.4"/><path data-count="19" d="M3.02 -1.43V1.43"/><path data-count="1" d="M6.04 -0.14V0.14"/><path data-count="13" d="M9.06 -0.99V0.99"/><path data-count="28" d="M12.08 -2.06V2.06"/><path data-count="49" d="M15.1 -3.51V3.51"/><path data-count="45" d="M18.12 -3.24V3.24"/><path data-count="64" d="M21.13 -4.52V4.52"/><path data-count="4" d="M24.15 -0.32V0.32"/><path data-count="22" d="M27.17 -1.64V1.64"/><path data-count="4" d="M30.19 -0.32V0.32"/><path data-count="28" d="M33.21 -2.06V2.06"/><path data-count="25" d="M36.23 -1.85V1.85"/><path data-count="56" d="M39.25 -3.98V3.98"/><path data-count="49" d="M42.27 -3.51V3.51"/><path data-count="112" d="M45.29 -7.69V7.69"/><path data-count="69" d="M48.31 -4.86V4.86"/><path data-count="58" d="M51.33 -4.12V4.12"/><path data-count="33" d="M54.35 -2.41V2.41"/><path data-count="229" d="M57.37 -15.18V15.18"/><path data-count="134" d="M60.38 -9.12V9.12"/><path data-count="47" d="M63.4 -3.37V3.37"/><path data-count="33" d="M66.42 -2.41V2.41"/><path data-count="161" d="M69.44 -10.86V10.86"/><path data-count="7" d="M72.46 -0.55V0.55"/><path data-count="63" d="M75.48 -4.45V4.45"/><path data-count="44" d="M78.5 -3.17V3.17"/><path data-count="28" d="M81.52 -2.06V2.06"/><path data-count="16" d="M84.54 -1.21V1.21"/><path data-count="55" d="M87.56 -3.92V3.92"/><path data-count="34" d="M90.58 -2.48V2.48"/><path data-count="28" d="M93.6 -2.06V2.06"/><path data-count="47" d="M96.62 -3.37V3.37"/><path data-count="182" d="M99.63 -12.2V12.2"/><path data-count="64" d="M102.65 -4.52V4.52"/><path data-count="105" d="M105.67 -7.24V7.24"/><path data-count="63" d="M108.69 -4.45V4.45"/><path data-count="73" d="M111.71 -5.12V5.12"/><path data-count="62" d="M114.73 -4.39V4.39"/><path data-count="133" d="M117.75 -9.06V9.06"/><path data-count="119" d="M120.77 -8.15V8.15"/><path data-count="585" d="M123.79 -37.0V37.0"/><path data-count="419" d="M126.81 -26.95V26.95"/><path data-count="314" d="M129.83 -20.49V20.49"/><path data-count="262" d="M132.85 -17.25V17.25"/><path data-count="139" d="M135.87 -9.45V9.45"/><path data-count="151" d="M138.88 -10.22V10.22"/><path data-count="233" d="M141.9 -15.43V15.43"/><path data-count="260" d="M144.92 -17.12V17.12"/><path data-count="161" d="M147.94 -10.86V10.86"/><path data-count="58" d="M150.96 -4.12V4.12"/><path data-count="95" d="M153.98 -6.58V6.58"/><path data-count="25" d="M157.0 -1.85V1.85"/><path data-count="58" d="M160.02 -4.12V4.12"/><path data-count="45" d="M163.04 -3.24V3.24"/><path data-count="76" d="M166.06 -5.32V5.32"/><path data-count="63" d="M169.08 -4.45V4.45"/><path data-count="156" d="M172.1 -10.54V10.54"/><path data-count="67" d="M175.12 -4.72V4.72"/><path data-count="94" d="M178.13 -6.51V6.51"/><path data-count="43" d="M181.15 -3.1V3.1"/><path data-count="72" d="M184.17 -5.06V5.06"/><path data-count="90" d="M187.19 -6.25V6.25"/><path data-count="98" d="M190.21 -6.78V6.78"/><path data-count="116" d="M193.23 -7.95V7.95"/><path data-count="89" d="M196.25 -6.18V6.18"/><path data-count="66" d="M199.27 -4.66V4.66"/><path data-count="67" d="M202.29 -4.72V4.72"/><path data-count="119" d="M205.31 -8.15V8.15"/><path data-count="60" d="M208.33 -4.25V4.25"/><path data-count="171" d="M211.35 -11.5V11.5"/><path data-count="183" d="M214.37 -12.27V12.27"/><path data-count="71" d="M217.38 -4.99V4.99"/><path data-count="53" d="M220.4 -3.78V3.78"/><path data-count="57" d="M223.42 -4.05V4.05"/><path data-count="23" d="M226.44 -1.71V1.71"/><path data-count="82" d="M229.46 -5.72V5.72"/><path data-count="3" d="M232.48 -0.25V0.25"/><path data-count="58" d="M235.5 -4.12V4.12"/><path data-count="81" d="M238.52 -5.66V5.66"/><path data-count="213" d="M241.54 -14.17V14.17"/><path data-count="266" d="M244.56 -17.5V17.5"/><path data-count="216" d="M247.58 -14.36V14.36"/><path data-count="381" d="M250.6 -24.62V24.62"/><path data-count="242" d="M253.62 -16.0V16.0"/><path data-count="65" d="M256.63 -4.59V4.59"/><path data-count="5" d="M259.65 -0.4V0.4"/><path data-count="13" d="M262.67 -0.99V0.99"/><path data-count="14" d="M265.69 -1.07V1.07"/><path data-count="41" d="M268.71 -2.96V2.96"/><path data-count="20" d="M271.73 -1.5V1.5"/><path data-count="22" d="M274.75 -1.64V1.64"/><path data-count="93" d="M277.77 -6.45V6.45"/><path data-count="474" d="M280.79 -30.3V30.3"/><path data-count="150" d="M283.81 -10.16V10.16"/><path data-count="407" d="M286.83 -26.21V26.21"/><path data-count="205" d="M289.85 -13.66V13.66"/><path data-count="158" d="M292.87 -10.67V10.67"/><path data-count="250" d="M295.88 -16.5V16.5"/><path data-count="85" d="M298.9 -5.92V5.92"/><path data-count="148" d="M301.92 -10.03V10.03"/><path data-count="77" d="M304.94 -5.39V5.39"/><path data-count="21" d="M307.96 -1.57V1.57"/><path data-count="144" d="M310.98 -9.77V9.77"/><path data-count="13" d="M314.0 -0.99V0.99"/>
+    </g>
+    <clipPath id="bounds"><rect x="-2" y="-64" width="318" height="128"/></clipPath>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".57" stop-color="white"/>
+      <stop offset=".76" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="spot" maskUnits="userSpaceOnUse" x="-3" y="-64" width="320" height="128">
+      <rect class="play" transform="translate(113.0 0)" x="-62" y="-64" width="90" height="128" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="currentColor">
+    <text x="200" y="57" text-anchor="middle" font-size="39" font-weight="700" letter-spacing="-1.40">Junhee Kim</text>
+    <text class="role" x="101" y="84" font-size="17" textLength="178" lengthAdjust="spacingAndGlyphs">Co-founder at <tspan font-weight="600">PASCAL</tspan></text>
+    <path transform="translate(288 73)" d="M0 10L10 0M1 0H10V9" stroke="currentColor" opacity=".72" fill="none" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(43 145)" clip-path="url(#bounds)">
+    <use href="#wave" opacity=".84"/>
+    <use href="#wave" class="sweep" mask="url(#spot)"/>
+  </g>
+</svg>

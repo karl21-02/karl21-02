@@ -1,4 +1,4 @@
-"""Check the published README, the daily window mapping and the animation."""
+"""Check the archived Han River scene and its daily window mapping."""
 
 import json
 from pathlib import Path
@@ -13,24 +13,6 @@ DATA = json.loads((ROOT / "data/contributions.json").read_text())
 
 
 class HanRiverTests(unittest.TestCase):
-    def test_profile_displays_only_one_skyline(self):
-        root = ET.fromstring("<root>" + (ROOT / "README.md").read_text() + "</root>")
-        self.assertEqual(
-            [n.tag for n in root.iter()], ["root", "p", "picture", "source", "img"]
-        )
-        self.assertFalse("".join(root.itertext()).strip())
-        fallback, img = root[0][0]
-        self.assertEqual(fallback.get("media"), "(prefers-reduced-motion: reduce)")
-        self.assertEqual(fallback.get("srcset"), "./assets/han-river-still.svg")
-        self.assertTrue((ROOT / fallback.get("srcset")).is_file())
-        still = render(DATA, animated=False)
-        self.assertNotIn("@keyframes", still)
-        self.assertNotIn("animation:", still)
-        self.assertEqual(ET.fromstring(still).get("viewBox"), "0 0 1600 720")
-        self.assertEqual(img.get("src"), "./assets/han-river.svg")
-        self.assertTrue((ROOT / img.get("src")).is_file())
-        self.assertTrue(img.get("alt", "").strip())
-
     def test_window_per_recorded_day(self):
         for data in (DATA, {"days": [{"count": i} for i in range(371)]}):
             svg = render(data)
