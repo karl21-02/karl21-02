@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import unittest
+from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from scripts.render_signature import envelope, render
@@ -33,22 +34,43 @@ class SignatureTests(unittest.TestCase):
                 svg = render(DATA, small=small, animated=motion)
                 pic = ET.fromstring(svg)
                 self.assertEqual(
-                    pic.get("viewBox"), "0 0 400 208" if small else "0 0 800 184"
+                    pic.get("viewBox"), "0 0 400 224" if small else "0 0 800 204"
                 )
+                self.assertEqual(pic[0].get("fill"), "#ffffff")
+                self.assertEqual(pic[0].get("width"), "100%")
+                self.assertEqual(pic[0].get("height"), "100%")
+                self.assertNotIn("prefers-color-scheme", svg)
+                for tone in re.findall(r"#[0-9a-f]{6}", svg):
+                    self.assertEqual(tone[1:3], tone[3:5])
+                    self.assertEqual(tone[3:5], tone[5:])
+                wave = pic.find(".//*[@data-envelope]")
                 self.assertEqual(
-                    [
-                        int(p.get("data-count"))
-                        for p in pic.findall(".//*[@data-count]")
-                    ],
-                    envelope(DATA),
+                    [int(n) for n in wave.get("data-envelope").split()], envelope(DATA)
                 )
-                self.assertIn("prefers-color-scheme:dark", svg)
-                self.assertEqual("@keyframes" in svg, motion)
+                self.assertEqual(len(wave), 16 if small else 22)
+                for path in wave:
+                    self.assertEqual(len(path), int(motion))
+                    if motion:
+                        values = path[0].get("values").split(";")
+                        self.assertEqual(values[0], values[-1])
+                        self.assertEqual(values[0], path.get("d"))
+                        self.assertGreater(len(set(values)), 3)
+                        self.assertEqual(path[0].get("repeatCount"), "indefinite")
+                        self.assertEqual(path[0].get("dur"), "12s")
                 self.assertNotRegex(svg, r'<script|href="(?!#)')
                 ids = [n.get("id") for n in pic.iter() if n.get("id")]
                 for ref in re.findall(r'url\(#([\w-]+)\)|href="#([\w-]+)"', svg):
                     self.assertIn("".join(ref), ids)
-                self.assertLess(len(svg.encode()), 10000)
+                self.assertLess(len(svg.encode()), 125000 if motion else 15000)
+
+    def test_different_activity_changes_the_visible_contours(self):
+        def first_curve(day):
+            rows = [{"count": 0} for _ in range(365)]
+            rows[day]["count"] = 100
+            svg = ET.fromstring(render({"days": rows}, animated=False))
+            return svg.find(".//*[@data-envelope]")[0].get("d")
+
+        self.assertNotEqual(first_curve(85), first_curve(260))
 
     def test_readme_is_one_linked_signature(self):
         root = ET.fromstring((ROOT / "README.md").read_text())
@@ -61,7 +83,7 @@ class SignatureTests(unittest.TestCase):
         pic = root[0][0]
         self.assertIn("Junhee Kim", pic[-1].get("alt", ""))
         for node, suffix in zip(pic, ["-mobile-still", "-mobile", "-still", ""]):
-            path = node.get("srcset") or node.get("src")
+            path = urlsplit(node.get("srcset") or node.get("src")).path
             self.assertEqual(path, f"./assets/signature{suffix}.svg")
             self.assertEqual("reduce" in node.get("media", ""), "still" in suffix)
             self.assertEqual("max-width" in node.get("media", ""), "mobile" in suffix)

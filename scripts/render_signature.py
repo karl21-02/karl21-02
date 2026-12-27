@@ -25,73 +25,87 @@ def envelope(data):
     ]
 
 
+def levels(values, steps=30):
+    """Smooth neighboring activity samples into the amplitude of the linework."""
+    samples = []
+    for point in range(steps + 1):
+        x = point / steps
+        weights = [
+            math.exp(-0.5 * ((x - j / (len(values) - 1)) / 0.035) ** 2)
+            for j in range(len(values))
+        ]
+        samples.append(sum(w * v for w, v in zip(weights, values)) / sum(weights))
+    maximum = max(samples) or 1
+    return [
+        (
+            i / steps,
+            math.sin(math.pi * i / steps) ** 1.18
+            * (0.21 + 0.79 * (v / maximum) ** 0.8),
+        )
+        for i, v in enumerate(samples)
+    ]
+
+
+def contour(samples, strand, time):
+    """A strand of a moving ribbon. The endpoints remain fixed on the baseline."""
+    t = strand
+    knots = []
+    for x, height in samples:
+        phase = math.tau * time
+        swell = 0.71 * math.sin(phase + 2.7 * x - 1.6 * t)
+        front = math.sin(2.8 * math.pi * x - 3.2 * t + 0.6 + swell)
+        fold = 0.19 * math.sin(
+            6.2 * math.pi * x - 6 * t + 1.1 * math.sin(phase + 4 * x)
+        )
+        y = 58 * height * (front + fold + 0.55 * (t - 0.5))
+        knots.append(round(2 * y))
+    # Midpoint quadratic splines; store half-pixels as integers in path data.
+    curve = ["M0 0Q"]
+    for i in range(1, len(knots) - 1):
+        curve.append(
+            f"{13 * i} {knots[i]} {13 * i + 6.5} {round((knots[i] + knots[i + 1]) / 2)}"
+        )
+    curve.append("T390 0")
+    return " ".join(curve)
+
+
 def render(data, *, small=False, animated=True):
     values = envelope(data)
-    peak = max(values) or 1
-    width, height = (400, 208) if small else (800, 184)
-    left, y, span, maximum = (43, 145, 314, 37) if small else (363, 92, 406, 56)
-    x = width // 2 if small else 27
-    name_size = 39 if small else 51
-    baseline = 57 if small else 91
-    role_y = 84 if small else 125
-    role_width = 178 if small else 201
+    samples = levels(values)
+    width, height = (400, 224) if small else (800, 204)
+    x = 200 if small else 42
+    anchor = "middle" if small else "start"
+    name_size = 38 if small else 50
+    baseline = 57 if small else 103
+    role_y = 86 if small else 135
+    role_width = 177 if small else 188
     role_x = (width - role_width - 19) // 2 if small else x + 2
     arrow_x = role_x + role_width + 9
-    styles = """
-    svg {color:#15191e}
-    .role {fill:#57616c}
-    .sweep {color:#059d74}
-    @media (prefers-color-scheme:dark) {
-      svg {color:#f0f3f6}
-      .role {fill:#a7b0ba}
-      .sweep {color:#4ee2ac}
-    }
-    """
-    if animated:
-        styles = (
-            styles.rstrip()
-            + f"""
-    @keyframes scan {{
-      from {{transform:translateX(-70px)}}
-      to {{transform:translateX({span + 70}px)}}
-    }}
-    @media (prefers-reduced-motion:no-preference) {{
-      .play {{animation:scan 9s linear infinite;animation-delay:-3s}}
-    }}
-    """
-        )
-    bars = []
-    for i, value in enumerate(values):
-        px = round(span * i / (len(values) - 1), 2)
-        # A quiet day stays close to the midline. Peaks keep their relative amplitude.
-        h = round(max(0.14, maximum * math.pow(value / peak, 0.95)), 2)
-        bars.append(f'<path data-count="{value}" d="M{px} {-h}V{h}"/>')
-    anchor = "middle" if small else "start"
+    transform = (
+        "translate(44 157) scale(.8 .34)" if small else "translate(365 99) scale(1 .5)"
+    )
+    lines = []
+    count = 16 if small else 22
+    for index in range(count):
+        t = index / (count - 1)
+        knots = [contour(samples, t, 0)]
+        if animated:
+            knots.extend(contour(samples, t, k / 8) for k in range(1, 8))
+            knots.append(knots[0])
+        line = f'<path d="{knots[0]}">'
+        if animated:
+            line += f'<animate attributeName="d" dur="12s" repeatCount="indefinite" values="{";".join(knots)}"/>'
+        lines.append(line + "</path>")
+    curves = "\n    ".join(lines)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{LABEL}">
-  <style>{styles}</style>
-  <defs>
-    <g id="wave" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="{1.65 if small else 2.1}">
-      {"".join(bars)}
-    </g>
-    <clipPath id="bounds"><rect x="-2" y="-64" width="{span + 4}" height="128"/></clipPath>
-    <linearGradient id="fade">
-      <stop stop-color="white" stop-opacity="0"/>
-      <stop offset=".57" stop-color="white"/>
-      <stop offset=".76" stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="spot" maskUnits="userSpaceOnUse" x="-3" y="-64" width="{span + 6}" height="128">
-      <rect class="play" transform="translate({span * 0.36:.1f} 0)" x="-62" y="-64" width="90" height="128" fill="url(#fade)"/>
-    </mask>
-  </defs>
-  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="currentColor">
-    <text x="{x}" y="{baseline}" text-anchor="{anchor}" font-size="{name_size}" font-weight="700" letter-spacing="{-name_size * 0.036:.2f}">{NAME}</text>
-    <text class="role" x="{role_x}" y="{role_y}" font-size="{17 if small else 19}" textLength="{role_width}" lengthAdjust="spacingAndGlyphs">Co-founder at <tspan font-weight="600">PASCAL</tspan></text>
-    <path transform="translate({arrow_x} {role_y - 11})" d="M0 10L10 0M1 0H10V9" stroke="currentColor" opacity=".72" fill="none" stroke-width="1.6"/>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#101010">
+    <text x="{x}" y="{baseline}" text-anchor="{anchor}" font-size="{name_size}" font-weight="500" letter-spacing="{-name_size * 0.043:.2f}">{NAME}</text>
+    <text x="{role_x}" y="{role_y}" fill="#626262" font-size="{17 if small else 18}" textLength="{role_width}" lengthAdjust="spacingAndGlyphs">Co-founder at <tspan font-weight="500" fill="#161616">PASCAL</tspan></text>
+    <path transform="translate({arrow_x} {role_y - 10})" d="M0 10L10 0M1 0H10V9" stroke="#161616" fill="none" stroke-width="1.45"/>
   </g>
-  <g transform="translate({left} {y})" clip-path="url(#bounds)">
-    <use href="#wave" opacity=".84"/>
-    <use href="#wave" class="sweep" mask="url(#spot)"/>
+  <g transform="{transform}" data-envelope="{" ".join(map(str, values))}" fill="none" stroke="#171717" stroke-width="{1.65 if small else 1.28}" stroke-linecap="round">
+    {curves}
   </g>
 </svg>
 """
