@@ -81,9 +81,15 @@ class OrbitalCalendarTests(unittest.TestCase):
             for ref in re.findall(r'url\(#([\w-]+)\)|href="#([\w-]+)"', source):
                 self.assertIn("".join(ref), ids)
 
-    def test_readme_targets(self):
+    def test_profile_shows_only_header_and_calendar(self):
         md = (ROOT / "README.md").read_text()
-        links = re.findall(r'(?:src="|\]\()(\./[^")]+)', md)
-        self.assertGreaterEqual(len(links), 6)
-        for link in links:
-            self.assertTrue((ROOT / urlsplit(link).path).is_file(), link)
+        root = ET.fromstring(f"<root>{md}</root>")
+        self.assertFalse("".join(root.itertext()).strip())
+        self.assertEqual([n.tag for n in root], ["p", "p"])
+        self.assertEqual([n.tag for p in root for n in p], ["img", "img"])
+        images = root.findall("./p/img")
+        paths = [urlsplit(img.attrib["src"]).path for img in images]
+        self.assertEqual(paths, ["./assets/event-horizon.svg", "./contrib-heatmap.svg"])
+        for path, img in zip(paths, images):
+            self.assertTrue((ROOT / path).is_file(), path)
+            self.assertTrue(img.get("alt", "").strip())
