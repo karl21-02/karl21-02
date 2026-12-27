@@ -1,4 +1,4 @@
-"""Exercise the same one-image README and inputs used by the scheduled job."""
+"""Check the preserved Sky Forest renderer."""
 
 import json
 from pathlib import Path
@@ -17,24 +17,6 @@ def sample(n, count=0):
 
 
 class ForestTests(unittest.TestCase):
-    def test_profile_displays_only_the_forest(self):
-        root = ET.fromstring("<root>" + (ROOT / "README.md").read_text() + "</root>")
-        self.assertEqual(
-            [n.tag for n in root.iter()], ["root", "p", "picture", "source", "img"]
-        )
-        self.assertFalse("".join(root.itertext()).strip())
-        fallback, img = root[0][0]
-        self.assertEqual(fallback.get("media"), "(prefers-reduced-motion: reduce)")
-        self.assertEqual(fallback.get("srcset"), "./assets/sky-forest-still.svg")
-        self.assertTrue((ROOT / fallback.get("srcset")).is_file())
-        still = render(DATA, animated=False)
-        self.assertNotIn("@keyframes", still)
-        self.assertNotIn("animation:", still)
-        self.assertEqual(ET.fromstring(still).get("viewBox"), "0 0 1200 480")
-        self.assertEqual(img.get("src"), "./assets/sky-forest.svg")
-        self.assertTrue((ROOT / img.get("src")).is_file())
-        self.assertTrue(img.get("alt", "").strip())
-
     def test_snapshot_and_all_daily_counts(self):
         svg = render(DATA)
         self.assertEqual(svg, render(DATA))

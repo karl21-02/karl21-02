@@ -1,10 +1,12 @@
-# 하늘 숲 관리
+# 한강의 저녁 열차 관리
 
-[프로필](./README.md)에는 [하늘 숲](./assets/sky-forest.svg) 한 장을 표시합니다. 외부 이미지나 스크립트 없이 동작하며 기기의 동작 줄이기 설정을 따릅니다.
+[프로필](./README.md)에는 [한강의 저녁 열차](./assets/han-river.svg) 한 장을 표시합니다. 외부 이미지나 스크립트 없이 동작하며 기기의 동작 줄이기 설정을 따릅니다.
 
 GitHub Actions의 **Update profile art**가 매일 한국 시간 15시 17분에 실행되도록 설정돼 있습니다. 실행 시각은 GitHub 사정에 따라 늦어질 수 있습니다. 수동 갱신은 **Run workflow**로 시작합니다.
 
-[공개 기여 달력](./data/contributions.json)을 왼쪽에서 오른쪽으로 한 주씩, 각 주 안에서는 뒤에서 앞으로 하루씩 배치합니다. 활동량에 따라 땅의 높이와 나무의 크기가 달라집니다. 강에서는 수면의 반짝임이 달라집니다. 달력에 아직 없는 마지막 주의 날짜에는 기여 기록을 넣지 않습니다.
+[공개 기여 달력](./data/contributions.json)의 날짜를 큰 건물 14채의 창문에 배치합니다. 화면 왼쪽부터 일주일에 한 열씩 쓰고 같은 주의 날짜는 위에서 아래로 채웁니다. 한 칸은 하루입니다. 기여 건수가 0건이면 불이 꺼집니다. 1건, 6건, 16건, 35건, 75건부터 차례로 더 밝고 따뜻한 색을 씁니다. 마지막 주의 빈 칸은 그대로 둡니다. 뒤쪽의 작은 건물과 도로의 불빛은 배경입니다.
+
+노을이 지고 밤이 깊어졌다가 다시 밝아지는 과정이 24초마다 반복됩니다. 한강과 남산을 모티프로 그린 상상 속 풍경으로, 실제 시각이나 열차 운행과는 무관합니다.
 
 ## 로컬 실행
 
@@ -13,12 +15,12 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r scripts/requirements.txt
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python scripts/fetch_contributions.py
-.venv/bin/python scripts/render_forest.py
+.venv/bin/python scripts/render_han.py
 ```
 
-저장된 기록으로 다시 그리려면 `fetch_contributions.py` 단계를 건너뜁니다. 새 그림을 확인한 뒤 `assets/sky-forest.svg`, `assets/sky-forest-still.svg`, `data/contributions.json`을 함께 커밋합니다.
+저장된 기록으로 다시 그리려면 `fetch_contributions.py` 단계를 건너뜁니다. 새 그림을 확인한 뒤 `assets/han-river.svg`, `assets/han-river-still.svg`, `data/contributions.json`을 함께 커밋합니다.
 
-이전 블랙홀 표지, 궤도 달력, 정보 카드 파일은 보관용으로 남겨뒀습니다. 자동 갱신은 하늘 숲과 공개 기여 데이터에만 적용됩니다.
+하늘 숲, 블랙홀 표지, 궤도 달력과 정보 카드는 보관용으로 남겨뒀습니다. 한강 풍경과 공개 기여 데이터만 자동 갱신합니다.
 
 ## 이전 ASCII 초상화 변경
 
