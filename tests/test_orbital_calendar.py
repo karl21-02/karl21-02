@@ -1,11 +1,10 @@
-"""Check the visible calendar against the public snapshot and boundary dates."""
+"""Check the archived orbital renderer against the public snapshot and boundary dates."""
 
 import datetime as dt
 import json
 from pathlib import Path
 import re
 import unittest
-from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from scripts.fetch_contributions import build_data
@@ -80,16 +79,3 @@ class OrbitalCalendarTests(unittest.TestCase):
             self.assertNotRegex(source, r'<script|href="(?!#)')
             for ref in re.findall(r'url\(#([\w-]+)\)|href="#([\w-]+)"', source):
                 self.assertIn("".join(ref), ids)
-
-    def test_profile_shows_only_header_and_calendar(self):
-        md = (ROOT / "README.md").read_text()
-        root = ET.fromstring(f"<root>{md}</root>")
-        self.assertFalse("".join(root.itertext()).strip())
-        self.assertEqual([n.tag for n in root], ["p", "p"])
-        self.assertEqual([n.tag for p in root for n in p], ["img", "img"])
-        images = root.findall("./p/img")
-        paths = [urlsplit(img.attrib["src"]).path for img in images]
-        self.assertEqual(paths, ["./assets/event-horizon.svg", "./contrib-heatmap.svg"])
-        for path, img in zip(paths, images):
-            self.assertTrue((ROOT / path).is_file(), path)
-            self.assertTrue(img.get("alt", "").strip())
