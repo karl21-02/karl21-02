@@ -34,7 +34,7 @@ class SignatureTests(unittest.TestCase):
                 svg = render(DATA, small=small, animated=motion)
                 pic = ET.fromstring(svg)
                 self.assertEqual(pic.find(".//{*}text").text, "Mike Kim")
-                self.assertTrue(pic.get("aria-label", "").startswith("Mike Kim · "))
+                self.assertTrue(pic.get("aria-label", "").startswith("Mike Kim. "))
                 self.assertEqual(
                     pic.get("viewBox"), "0 0 400 224" if small else "0 0 800 204"
                 )
@@ -74,15 +74,14 @@ class SignatureTests(unittest.TestCase):
 
         self.assertNotEqual(first_curve(85), first_curve(260))
 
-    def test_readme_is_one_linked_signature(self):
+    def test_readme_is_one_signature(self):
         root = ET.fromstring((ROOT / "README.md").read_text())
         self.assertFalse("".join(root.itertext()).strip())
         self.assertEqual(
             [n.tag for n in root.iter()],
-            ["p", "a", "picture", "source", "source", "source", "img"],
+            ["p", "picture", "source", "source", "source", "img"],
         )
-        self.assertEqual(root[0].get("href"), "https://www.pascal.ai.kr/")
-        pic = root[0][0]
+        pic = root[0]
         self.assertIn("Mike Kim", pic[-1].get("alt", ""))
         for node, suffix in zip(pic, ["-mobile-still", "-mobile", "-still", ""]):
             path = urlsplit(node.get("srcset") or node.get("src")).path

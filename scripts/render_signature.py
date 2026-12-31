@@ -6,8 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "Mike Kim"
-COMPANY = "PASCAL"
-LABEL = f"{NAME} · {COMPANY}. 김준희의 지난 1년 GitHub 기여 파형"
+LABEL = f"{NAME}. 김준희의 지난 1년 GitHub 기여 파형"
 
 
 def envelope(data):
@@ -76,11 +75,7 @@ def render(data, *, small=False, animated=True):
     x = 200 if small else 42
     anchor = "middle" if small else "start"
     name_size = 38 if small else 50
-    baseline = 57 if small else 103
-    company_y = 86 if small else 135
-    company_width = 68 if small else 72
-    company_x = (width - company_width - 19) // 2 if small else x + 2
-    arrow_x = company_x + company_width + 9
+    baseline = 67 if small else 120
     transform = (
         "translate(44 157) scale(.8 .34)" if small else "translate(365 99) scale(1 .5)"
     )
@@ -101,8 +96,6 @@ def render(data, *, small=False, animated=True):
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#101010">
     <text x="{x}" y="{baseline}" text-anchor="{anchor}" font-size="{name_size}" font-weight="500" letter-spacing="{-name_size * 0.043:.2f}">{NAME}</text>
-    <text x="{company_x}" y="{company_y}" fill="#161616" font-size="{17 if small else 18}" font-weight="500" textLength="{company_width}" lengthAdjust="spacingAndGlyphs">{COMPANY}</text>
-    <path transform="translate({arrow_x} {company_y - 10})" d="M0 10L10 0M1 0H10V9" stroke="#161616" fill="none" stroke-width="1.45"/>
   </g>
   <g transform="{transform}" data-envelope="{" ".join(map(str, values))}" fill="none" stroke="#171717" stroke-width="{1.65 if small else 1.28}" stroke-linecap="round">
     {curves}
