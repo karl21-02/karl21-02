@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="224" viewBox="0 0 400 224" role="img" aria-label="Mike Kim · Co-founder at PASCAL. 김준희의 지난 1년 GitHub 기여 파형">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="224" viewBox="0 0 400 224" role="img" aria-label="Mike Kim · PASCAL. 김준희의 지난 1년 GitHub 기여 파형">
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#101010">
     <text x="200" y="57" text-anchor="middle" font-size="38" font-weight="500" letter-spacing="-1.63">Mike Kim</text>
-    <text x="102" y="86" fill="#626262" font-size="17" textLength="177" lengthAdjust="spacingAndGlyphs">Co-founder at <tspan font-weight="500" fill="#161616">PASCAL</tspan></text>
-    <path transform="translate(288 76)" d="M0 10L10 0M1 0H10V9" stroke="#161616" fill="none" stroke-width="1.45"/>
+    <text x="156" y="86" fill="#161616" font-size="17" font-weight="500" textLength="68" lengthAdjust="spacingAndGlyphs">PASCAL</text>
+    <path transform="translate(233 76)" d="M0 10L10 0M1 0H10V9" stroke="#161616" fill="none" stroke-width="1.45"/>
   </g>
   <g transform="translate(44 157) scale(.8 .34)" data-envelope="5 19 1 13 28 49 45 64 4 22 4 28 25 56 49 112 69 58 33 229 134 47 33 161 7 63 44 28 16 55 34 28 47 182 64 105 63 73 62 133 119 585 419 314 262 139 151 233 260 161 58 95 25 58 45 76 63 156 67 94 43 72 90 98 116 89 66 67 119 60 171 183 71 53 57 23 82 3 58 81 213 266 216 381 242 65 5 13 14 41 20 22 93 474 150 407 211 158 250 85 148 77 21 155 124 21" fill="none" stroke="#171717" stroke-width="1.65" stroke-linecap="round">
     <path d="M0 0Q 13 2 19.5 4 26 6 32.5 8 39 10 45.5 11 52 12 58.5 10 65 8 71.5 3 78 -2 84.5 -7 91 -12 97.5 -16 104 -21 110.5 -27 117 -33 123.5 -44 130 -55 136.5 -74 143 -92 149.5 -110 156 -129 162.5 -130 169 -131 175.5 -117 182 -103 188.5 -86 195 -69 201.5 -58 208 -46 214.5 -35 221 -24 227.5 -12 234 0 240.5 11 247 22 253.5 30 260 37 266.5 39 273 41 279.5 43 286 45 292.5 46 299 46 305.5 38 312 31 318.5 23 325 15 331.5 10 338 6 344.5 2 351 -1 357.5 -2 364 -4 370.5 -3 377 -2 383.5 -1 T390 0"></path>
